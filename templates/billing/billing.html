@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Billing{% endblock %}
+{% block head %}
+<script src="https://unpkg.com/html5-qrcode" defer></script>
+{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white fw-semibold">Barcode Scanner</div>
+            <div class="card-body">
+                <div id="scanner" class="scanner-box mb-3"></div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-dark" id="start-camera" type="button">Scan using camera</button>
+                    <label class="btn btn-outline-secondary mb-0">
+                        Upload barcode image
+                        <input id="barcode-upload" type="file" accept="image/*" hidden>
+                    </label>
+                    <button class="btn btn-outline-danger" id="stop-camera" type="button" disabled>Stop camera</button>
+                </div>
+            </div>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Grand Total</span>
+                    <strong id="grand-total">0.00</strong>
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-success" id="save-bill" type="button">Save Bill</button>
+                    <button class="btn btn-outline-danger" id="clear-bill" type="button">Clear Bill</button>
+                </div>
+                <div class="small text-muted mt-3" id="status-message"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Bill Table</div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0" id="bill-table">
+                    <thead>
+                        <tr>
+                            <th>Barcode</th>
+                            <th>Product</th>
+                            <th class="text-end">Price</th>
+                            <th class="text-end">Qty</th>
+                            <th class="text-end">Total</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    window.BILLING_URLS = {
+        productLookup: "/api/product/",
+        saveBill: "/billing/save/"
+    };
+</script>
+<script src="/static/js/billing.js" defer></script>
+{% endblock %}

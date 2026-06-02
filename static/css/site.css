@@ -1,0 +1,26 @@
+:root {
+    --surface: #f6f7fb;
+    --ink: #111827;
+    --accent: #0f172a;
+}
+
+body {
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    color: var(--ink);
+}
+
+.card {
+    border: 0;
+    border-radius: 1rem;
+}
+
+.scanner-box {
+    min-height: 280px;
+    background: #0b1220;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+#bill-table tbody tr td {
+    vertical-align: middle;
+}
